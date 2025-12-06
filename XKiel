@@ -1,0 +1,39 @@
+-- Auto Kill, Farm, Rock Smash, and Server Hop Script by OblivionRBLX
+
+local Player = game.Players.LocalPlayer
+local Character = Player.Character or Player.CharacterAdded:Wait()
+local Humanoid = Character:WaitForChild("Humanoid")
+
+function AutoKill()
+    for _, Player in ipairs(game.Players:GetPlayers()) do
+        if Player ~= game.Players.LocalPlayer then
+            local TargetCharacter = Player.Character
+            if TargetCharacter and TargetCharacter.PrimaryPart then
+                TargetCharacter.PrimaryPart.CFrame = Character.PrimaryPart.CFrame
+                firetouchinterest(Character.PrimaryPart, TargetCharacter.PrimaryPart, 0)
+            end
+        end
+    end
+end
+
+function AutoServerHop()
+    local ServerHopper = game:GetService("Server Hopper")
+    ServerHopper.Hop()
+end
+
+function AutoFarm()
+    local Farms =workspace:WaitForChild("Farms")
+    for _, Farm in ipairs(Farms:GetDescendants()) do
+        if Farm:IsA("Part") and Farm.Name == "Farm" then
+            Character.Torso.CFrame = Farm.CFrame
+            wait(1)
+            firetouchinterest(Character.Torso, Farm, 0)
+        end
+    end
+end
+
+function AutoRockSmash()
+    local Rocks =workspace:WaitForChild("Rocks")
+    for _, Rock in ipairs(Rocks:GetDescendants()) do
+        if Rock:IsA("Part") and Rock.Name == "Rock" then
+            Character.Torso.CFrame = 
